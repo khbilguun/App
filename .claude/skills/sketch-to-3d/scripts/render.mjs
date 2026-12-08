@@ -110,7 +110,9 @@ await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const url = `http://127.0.0.1:${server.address().port}/`;
 
 const {chromium} = (await import(path.join(SKILL, 'node_modules/playwright/index.mjs'))).default;
-const browser = await chromium.launch({...(process.env.CHROMIUM_PATH ? {executablePath: process.env.CHROMIUM_PATH} : {}), args: [...(process.platform === 'darwin' ? ['--use-angle=metal'] : []), '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--enable-webgl']});
+// Use CHROMIUM_PATH if set; otherwise fall back to a preinstalled Chromium when Playwright's own is missing.
+const exe = process.env.CHROMIUM_PATH || (!fs.existsSync(chromium.executablePath()) && ['/opt/pw-browsers/chromium'].find((p) => fs.existsSync(p)));
+const browser = await chromium.launch({...(exe ? {executablePath: exe} : {}), args: [...(process.platform === 'darwin' ? ['--use-angle=metal'] : []), '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--enable-webgl']});
 const page = await browser.newPage({viewport: {width: W, height: H}, deviceScaleFactor: 1});
 page.on('pageerror', (e) => console.error('[page error]', e.message));
 await page.addInitScript((c) => (window.__CFG = c), {width: W, height: H, opts: cfg});

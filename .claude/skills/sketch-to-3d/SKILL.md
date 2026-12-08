@@ -9,7 +9,7 @@ Draws a 3D object as a designer's marker sketch, then wipes to the real render. 
 
 Order of the draw-on (6.9 s, or 5.8 s without colour): circles on round parts, box guides, main outer lines, a faint pencil pass, darker tracing, marker fill with a hatched shadow, the colour stage, the wipe to the render.
 
-Run commands from this skill's folder. First time only: `pnpm install` (or `npm install`). Needs Node 18+ and ffmpeg. If Chromium is missing: `npx playwright install chromium`, or point at an existing Chromium with `CHROMIUM_PATH=/path/to/chrome` (in Claude Code cloud sessions: `CHROMIUM_PATH=/opt/pw-browsers/chromium`).
+Run commands from this skill's folder. First time only: `pnpm install` (or `npm install`). Needs Node 18+ and ffmpeg. If Chromium is missing: `npx playwright install chromium`, or point at an existing Chromium with `CHROMIUM_PATH=/path/to/chrome`. A preinstalled Chromium at `/opt/pw-browsers/chromium` (Claude Code cloud sessions) is picked up automatically. If `node_modules/` is missing, run the install yourself without asking.
 
 ## Steps
 
